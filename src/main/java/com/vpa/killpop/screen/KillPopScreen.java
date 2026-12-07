@@ -32,10 +32,19 @@ public final class KillPopScreen extends Screen {
  private void chooseSound(){Path p=chooseFile("Select OGG",new String[]{"ogg"});if(p==null)return;try{Path pack=net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("resourcepacks/KillPopCustomAudio");Path s=pack.resolve("assets/killpop/sounds/custom_kill.ogg");Files.createDirectories(s.getParent());Files.copy(p,s,StandardCopyOption.REPLACE_EXISTING);Files.writeString(pack.resolve("pack.mcmeta"),"{\"pack\":{\"pack_format\":46,\"description\":\"KillPop custom audio\"}}\n");Files.writeString(pack.resolve("assets/killpop/sounds.json"),"{\"custom_kill\":{\"sounds\":[{\"name\":\"killpop:custom_kill\"}]}}\n");KillPopConfig.get().soundPath=p.toAbsolutePath().toString();saveAndRefresh();}catch(IOException e){System.err.println(e.getMessage());}}
  private Path chooseFile(String t,String[] e){if(GraphicsEnvironment.isHeadless())return null;JFileChooser c=new JFileChooser();c.setDialogTitle(t);c.setAcceptAllFileFilterUsed(false);c.setFileFilter(new FileNameExtensionFilter(t,e));return c.showOpenDialog(null)==JFileChooser.APPROVE_OPTION?c.getSelectedFile().toPath():null;}
  private static String extension(Path p){String n=p.getFileName().toString();int d=n.lastIndexOf('.');return d<0?"png":n.substring(d+1).toLowerCase();}
- private void saveAndRefresh(){KillPopConfig.save();if(client!=null)init();}
- @Override public boolean mouseClicked(double x,double yy,int b){int l=width-104;if(b==0&&x>=l&&x<=l+84&&yy>=44&&yy<=128){draggingPreview=true;return true;}return super.mouseClicked(x,yy,b);}
- @Override public boolean mouseReleased(double x,double yy,int b){if(b==0&&draggingPreview){draggingPreview=false;KillPopConfig.save();return true;}return super.mouseReleased(x,yy,b);}
- @Override public boolean mouseDragged(double x,double yy,int b,double dx,double dy){if(draggingPreview&&b==0){var q=KillPopConfig.get();q.offsetX+=(int)dx;q.offsetY+=(int)dy;return true;}return super.mouseDragged(x,yy,b,dx,dy);}
+ private void saveAndRefresh(){KillPopConfig.save();if(client!=null)init();}@Override
+public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubleClick) {
+    int l = width - 104;
+    double x = click.x();
+    double y = click.y();
+
+    if (click.button() == 0 && x >= l && x <= l + 84 && y >= 44 && y <= 128) {
+        draggingPreview = true;
+        return true;
+    }
+
+    return super.mouseClicked(click, doubleClick);
+}
  @Override public void close(){KillPopConfig.save();if(client!=null)client.setScreen(parent);}
  @Override public void render(net.minecraft.client.gui.DrawContext c,int mx,int my,float d){renderBackground(c,mx,my,d);c.drawCenteredTextWithShadow(textRenderer,title,width/2,12,0xFFFFFF);int l=width-104;c.fill(l,44,l+84,128,0xAA222222);KillPopHud.renderPreview(c,l+4,48,76,76);c.drawCenteredTextWithShadow(textRenderer,Text.literal("PNG/JPG/GIF | OGG"),width/2,height-14,0xAAAAAA);super.render(c,mx,my,d);}
 }
