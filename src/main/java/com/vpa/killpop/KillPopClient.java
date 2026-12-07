@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
+import net.minecraft.sound.SoundEvents;
 
 public final class KillPopClient implements ClientModInitializer {
     public static final String MOD_ID = "killpop";
@@ -23,7 +24,7 @@ public final class KillPopClient implements ClientModInitializer {
         var client = net.minecraft.client.MinecraftClient.getInstance(); if (client.player == null || client.world == null) return;
         KillPopConfig cfg = KillPopConfig.get(); if (playerKill && !cfg.playerKills) return; if (!playerKill && !cfg.mobKills) return;
         if (cfg.effectEnabled) KillPopHud.show(playerKill);
-        if (cfg.soundEnabled) { var sound = cfg.soundPath != null && !cfg.soundPath.isBlank() ? KillPopSounds.CUSTOM_KILL : KillPopSounds.AMONG_US_KILL;
+        if (cfg.soundEnabled) { var sound = cfg.soundPath != null && !cfg.soundPath.isBlank() ? KillPopSounds.CUSTOM_KILL : SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP;
             client.world.playSound(client.player, client.player.getX(), client.player.getY(), client.player.getZ(), sound, net.minecraft.sound.SoundCategory.PLAYERS, 0.9f, 1.0f); }
     }
 }
