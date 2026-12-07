@@ -1,0 +1,8 @@
+{
+  "among_us_kill": {
+    "sounds": ["killpop:among_us_kill"]
+  },
+  "custom_kill": {
+    "sounds": ["killpop:custom_kill"]
+  }
+}
