@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "killpop",
+  "version": "${version}",
+  "name": "KillPop",
+  "description": "Custom kill feedback effects for Minecraft: Java Edition.",
+  "authors": ["Vpa__"],
+  "contact": {"sources": "https://github.com/topolohamonabol-code/killPop"},
+  "license": "MIT",
+  "icon": "assets/killpop/icon.png",
+  "environment": "client",
+  "entrypoints": {"client": ["com.vpa.killpop.KillPopClient"]},
+  "mixins": ["killpop.client.mixins.json"],
+  "depends": {"fabricloader": ">=0.18.0", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*"}
+}
